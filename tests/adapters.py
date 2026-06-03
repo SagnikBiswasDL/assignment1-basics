@@ -49,8 +49,7 @@ def run_embedding(
     Returns:
         Float[Tensor, "... d_model"]: Batch of embeddings returned by your Embedding layer.
     """
-    
-    raise NotImplementedError
+    return weights[token_ids]
 
 
 def run_swiglu(
@@ -82,7 +81,11 @@ def run_swiglu(
     # swiglu.w1.weight.data = w1_weight
     # swiglu.w2.weight.data = w2_weight
     # swiglu.w3.weight.data = w3_weight
-    raise NotImplementedError
+    xW = in_features @ w1_weight.T
+    xW = 1/(1+torch.exp(-xW)) * xW
+    xV = in_features @ w3_weight.T
+    hadamard = xW * xV
+    return hadamard @ w2_weight.T
 
 
 def run_scaled_dot_product_attention(
@@ -103,7 +106,10 @@ def run_scaled_dot_product_attention(
     Returns:
         Float[Tensor, " ... queries d_v"]: Output of SDPA
     """
-    raise NotImplementedError
+    d_k = Q.size(-1)
+    A = (Q @ K.transpose(-2, -1) / (d_k ** 0.5))
+    A = A.masked_fill(~mask, float('-inf'))
+    return torch.softmax((A), dim = -1) @ V
 
 
 def run_multihead_self_attention(
@@ -137,6 +143,7 @@ def run_multihead_self_attention(
         Float[Tensor, " ... sequence_length d_model"]: Tensor with the output of running your optimized, batched multi-headed attention
         implementation with the given QKV projection weights and input features.
     """
+    
     raise NotImplementedError
 
 

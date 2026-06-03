@@ -78,22 +78,38 @@ class NumpySnapshot[A: (np.ndarray, Tensor)]:
         # Verify all expected arrays are present
         missing_keys = set(arrays_dict.keys()) - set(expected_arrays.keys())
         if missing_keys:
+            while True:
+                print("missing keys!")
+
+        if missing_keys:
             raise AssertionError(f"Keys {missing_keys} not found in snapshot for {test_name}")
 
         # Verify all actual arrays are expected
+        
         extra_keys = set(expected_arrays.keys()) - set(arrays_dict.keys())
+        
+        if extra_keys:
+            while True:
+                print("extra keys")
+        
         if extra_keys:
             raise AssertionError(f"Snapshot contains extra keys {extra_keys} for {test_name}")
 
+        # while True:
+        #     print("Made it here")
+
         # Compare all arrays
         for key in arrays_dict:
+            
             np.testing.assert_allclose(
-                _canonicalize_array(arrays_dict[key]),
-                expected_arrays[key],
-                rtol=rtol,
-                atol=atol,
-                err_msg=f"Array '{key}' does not match snapshot for {test_name}",
+                    _canonicalize_array(arrays_dict[key]),
+                    expected_arrays[key],
+                    rtol=rtol,
+                    atol=atol,
+                    err_msg=f"Array '{key}' does not match snapshot for {test_name}",
             )
+            
+
 
 
 class Snapshot[A: (np.ndarray, Tensor)]:
