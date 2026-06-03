@@ -62,13 +62,17 @@ class NumpySnapshot[A: (np.ndarray, Tensor)]:
             assert self.default_test_name is not None, "Test name must be provided or set as default"
             test_name = self.default_test_name
 
+
         snapshot_path = self._get_snapshot_path(test_name)
+        
 
         # Convert single array to dictionary for consistent handling
         arrays_dict = actual if isinstance(actual, dict) else {"array": actual}
         arrays_dict = {k: _canonicalize_array(v) for k, v in arrays_dict.items()}
 
         # Load the snapshot
+        # while True:
+        #     print(snapshot_path, os.getcwd())
         expected_arrays = dict(np.load(snapshot_path))
 
         # Verify all expected arrays are present

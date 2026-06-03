@@ -28,8 +28,7 @@ def run_linear(
     Returns:
         Float[Tensor, "... d_out"]: The transformed output of your linear module.
     """
-
-    raise NotImplementedError
+    return in_features @ weights.T
 
 
 def run_embedding(
@@ -50,7 +49,7 @@ def run_embedding(
     Returns:
         Float[Tensor, "... d_model"]: Batch of embeddings returned by your Embedding layer.
     """
-
+    
     raise NotImplementedError
 
 
@@ -416,6 +415,7 @@ def run_get_batch(
         language modeling labels.
     """
     raise NotImplementedError
+    
 
 
 def run_softmax(in_features: Float[Tensor, " ..."], dim: int) -> Float[Tensor, " ..."]:
